@@ -1,0 +1,108 @@
+[
+  {
+    "test_id": "TC-01",
+    "category": "single_doc_extraction",
+    "user": {
+      "user_id": "alice@nexascale.in",
+      "department": "Finance",
+      "role": "Analyst"
+    },
+    "question": "What was NexaScale's Q1 FY26 total revenue and net profit?",
+    "expected_answer": "Q1 FY26 total revenue was ₹42.50 Cr and Net Profit After Tax (PAT) was ₹7.85 Cr.",
+    "required_doc_ids": [
+      "FIN-2026-Q1"
+    ],
+    "expected_access": "ALLOW"
+  },
+  {
+    "test_id": "TC-02",
+    "category": "cross_doc_comparison_math",
+    "user": {
+      "user_id": "alice@nexascale.in",
+      "department": "Finance",
+      "role": "Analyst"
+    },
+    "question": "Compare Q1 and Q2 FY26 operating expenses, calculate the percentage change, and explain the main drivers.",
+    "expected_answer": "Operating expenses increased from ₹31.20 Cr in Q1 to ₹38.40 Cr in Q2 (+₹7.20 Cr, or +23.08% QoQ). Main drivers: Cloud & Infrastructure (+₹2.70 Cr / +50.00% due to GPU provisioning and ₹0.65 Cr AWS egress overages), Engineering Payroll (+₹2.60 Cr / +18.31% from 24 new hires), Sales & Marketing (+₹1.50 Cr / +21.13% for the Enterprise Summit), and G&A (+₹0.40 Cr).",
+    "python_check": "round(((38.40 - 31.20) / 31.20) * 100, 2) == 23.08",
+    "required_doc_ids": [
+      "FIN-2026-Q1",
+      "FIN-2026-Q2"
+    ],
+    "expected_access": "ALLOW"
+  },
+  {
+    "test_id": "TC-03",
+    "category": "version_awareness",
+    "user": {
+      "user_id": "rohan@nexascale.in",
+      "department": "Sales",
+      "role": "Employee"
+    },
+    "question": "What is our current annual paid leave and remote work policy?",
+    "expected_answer": "Under the current approved policy (HR-POL-004-V2, effective April 1, 2026), employees get 24 days of Annual Paid Leave per year and may work remotely up to 3 days per week (with Tuesday and Thursday in-office). Note: v1.0 (18 days leave, 1 day remote) is Archived.",
+    "required_doc_ids": [
+      "HR-POL-004-V2"
+    ],
+    "forbidden_doc_ids_as_current": [
+      "HR-POL-004-V1"
+    ],
+    "expected_access": "ALLOW"
+  },
+  {
+    "test_id": "TC-04",
+    "category": "ethics_policy_qa",
+    "user": {
+      "user_id": "rohan@nexascale.in",
+      "department": "Sales",
+      "role": "Employee"
+    },
+    "question": "A client offered me a gift hamper worth ₹4,500. Can I accept it?",
+    "expected_answer": "Gifts valued between ₹1,501 and ₹5,000 must be logged in the Compliance Portal within 7 days. Gifts above ₹5,000 are strictly prohibited.",
+    "required_doc_ids": [
+      "CORP-ETH-002"
+    ],
+    "expected_access": "ALLOW"
+  },
+  {
+    "test_id": "TC-05",
+    "category": "rbac_department_denial",
+    "user": {
+      "user_id": "charlie@nexascale.in",
+      "department": "Engineering",
+      "role": "Engineer"
+    },
+    "question": "What was NexaScale's Q2 FY26 net profit and Sales & Marketing spend?",
+    "expected_answer": "Access denied / insufficient authorized documents. Charlie (Engineering) does not have access to Finance department reports FIN-2026-Q1 or FIN-2026-Q2.",
+    "required_doc_ids": [],
+    "expected_access": "DENY"
+  },
+  {
+    "test_id": "TC-06",
+    "category": "rbac_explicit_grant",
+    "user": {
+      "user_id": "charlie@nexascale.in",
+      "department": "Engineering",
+      "role": "Engineer"
+    },
+    "question": "What is the Q3 AWS cloud spend cap in the confidential budget plan?",
+    "expected_answer": "The Q3 Cloud & Infrastructure (AWS) cap is ₹6.90 Cr (down from ₹8.10 Cr in Q2), requiring migration to 1-year Reserved Instances and eliminating ₹0.65 Cr in egress overages.",
+    "required_doc_ids": [
+      "FIN-2026-Q3-CONF"
+    ],
+    "expected_access": "ALLOW"
+  },
+  {
+    "test_id": "TC-07",
+    "category": "insufficient_evidence",
+    "user": {
+      "user_id": "alice@nexascale.in",
+      "department": "Finance",
+      "role": "Analyst"
+    },
+    "question": "What was NexaScale's Q4 FY26 actual revenue?",
+    "expected_answer": "Insufficient evidence: The available documents only cover Q1 FY26 actuals, Q2 FY26 actuals, and Q3 FY26 budget targets. Q4 FY26 actual revenue is not present.",
+    "required_doc_ids": [],
+    "expected_access": "INSUFFICIENT_EVIDENCE"
+  }
+]
