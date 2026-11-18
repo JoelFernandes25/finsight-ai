@@ -1,0 +1,28 @@
+model,id,difficulty,correct,reason,latency_s
+Kimi K3.1 Pro,ME-01,medium,FALSE,"error: Error code: 402 - This request requires more credits, or fewer max_tokens. You requested up to 1024 tokens, but can only afford 634. To increase, visit https://openrouter.ai/workspaces/default/keys/a39c5b9bfb298149d9809b30fa16831aa04e2e9204d67f8d7819d60a24d25b3e and adjust the key's total limit",0.59
+Kimi K3.1 Pro,ME-02,medium,FALSE,"error: Error code: 402 - This request requires more credits, or fewer max_tokens. You requested up to 1024 tokens, but can only afford 634. To increase, visit https://openrouter.ai/workspaces/default/keys/a39c5b9bfb298149d9809b30fa16831aa04e2e9204d67f8d7819d60a24d25b3e and adjust the key's total limit",0.45
+Kimi K3.1 Pro,ME-03,medium,FALSE,"error: Error code: 402 - This request requires more credits, or fewer max_tokens. You requested up to 1024 tokens, but can only afford 634. To increase, visit https://openrouter.ai/workspaces/default/keys/a39c5b9bfb298149d9809b30fa16831aa04e2e9204d67f8d7819d60a24d25b3e and adjust the key's total limit",0.1
+Kimi K3.1 Pro,HA-01,hard,FALSE,"error: Error code: 402 - This request requires more credits, or fewer max_tokens. You requested up to 1024 tokens, but can only afford 634. To increase, visit https://openrouter.ai/workspaces/default/keys/a39c5b9bfb298149d9809b30fa16831aa04e2e9204d67f8d7819d60a24d25b3e and adjust the key's total limit",0.13
+Kimi K3.1 Pro,HA-02,hard,FALSE,"error: Error code: 402 - This request requires more credits, or fewer max_tokens. You requested up to 1024 tokens, but can only afford 634. To increase, visit https://openrouter.ai/workspaces/default/keys/a39c5b9bfb298149d9809b30fa16831aa04e2e9204d67f8d7819d60a24d25b3e and adjust the key's total limit",0.11
+Kimi K3.1 Pro,HA-03,hard,FALSE,"error: Error code: 402 - This request requires more credits, or fewer max_tokens. You requested up to 1024 tokens, but can only afford 634. To increase, visit https://openrouter.ai/workspaces/default/keys/a39c5b9bfb298149d9809b30fa16831aa04e2e9204d67f8d7819d60a24d25b3e and adjust the key's total limit",0.07
+Kimi K3.1 Pro,BR-01,brutal,FALSE,"error: Error code: 402 - This request requires more credits, or fewer max_tokens. You requested up to 1024 tokens, but can only afford 634. To increase, visit https://openrouter.ai/workspaces/default/keys/a39c5b9bfb298149d9809b30fa16831aa04e2e9204d67f8d7819d60a24d25b3e and adjust the key's total limit",0.23
+Kimi K3.1 Pro,BR-02,brutal,FALSE,"error: Error code: 402 - This request requires more credits, or fewer max_tokens. You requested up to 1024 tokens, but can only afford 634. To increase, visit https://openrouter.ai/workspaces/default/keys/a39c5b9bfb298149d9809b30fa16831aa04e2e9204d67f8d7819d60a24d25b3e and adjust the key's total limit",0.07
+Kimi K3.1 Pro,BR-03,brutal,FALSE,"error: Error code: 402 - This request requires more credits, or fewer max_tokens. You requested up to 1024 tokens, but can only afford 634. To increase, visit https://openrouter.ai/workspaces/default/keys/a39c5b9bfb298149d9809b30fa16831aa04e2e9204d67f8d7819d60a24d25b3e and adjust the key's total limit",0.32
+Nemotron 3.5 Light,ME-01,medium,FALSE,empty_response,9.16
+Nemotron 3.5 Light,ME-02,medium,TRUE,match (sem=0.85),6.16
+Nemotron 3.5 Light,ME-03,medium,FALSE,mismatch (sem=0.57),6.23
+Nemotron 3.5 Light,HA-01,hard,FALSE,empty_response,10.36
+Nemotron 3.5 Light,HA-02,hard,FALSE,empty_response,8.15
+Nemotron 3.5 Light,HA-03,hard,FALSE,empty_response,7.94
+Nemotron 3.5 Light,BR-01,brutal,FALSE,empty_response,7.94
+Nemotron 3.5 Light,BR-02,brutal,FALSE,empty_response,14.07
+Nemotron 3.5 Light,BR-03,brutal,FALSE,empty_response,7.92
+ERNIE 5.5 Flash,ME-01,medium,FALSE,empty_response,5.06
+ERNIE 5.5 Flash,ME-02,medium,TRUE,match (sem=0.92),2.33
+ERNIE 5.5 Flash,ME-03,medium,FALSE,mismatch (sem=0.62),2.52
+ERNIE 5.5 Flash,HA-01,hard,TRUE,match (sem=0.92),2.3
+ERNIE 5.5 Flash,HA-02,hard,FALSE,"missing_facts: ['1 day', '3 days', '16', '26'] (sem=0.71)",5.34
+ERNIE 5.5 Flash,HA-03,hard,TRUE,match (sem=0.84),5.05
+ERNIE 5.5 Flash,BR-01,brutal,FALSE,error: Error code: 429 - Provider returned error,2.73
+ERNIE 5.5 Flash,BR-02,brutal,FALSE,missing_facts: ['not reported'] (sem=0.83),4.02
+ERNIE 5.5 Flash,BR-03,brutal,FALSE,empty_response,6.08

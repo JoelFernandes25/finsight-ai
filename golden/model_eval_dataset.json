@@ -1,0 +1,83 @@
+[
+  {
+    "eval_id": "ME-01",
+    "difficulty": "medium",
+    "category": "multi_field_table_extraction",
+    "source_doc_ids": ["FIN-2026-Q1"],
+    "question": "In Q1 FY26, what was the revenue split between Enterprise SaaS Subscriptions and Implementation & Managed Services, and what was the final Net Profit After Tax (PAT) margin?",
+    "ground_truth_answer": "In Q1 FY26, Enterprise SaaS Subscriptions generated ₹31.40 Cr (73.88% of revenue) and Implementation & Managed Services generated ₹11.10 Cr (26.12% of revenue), totaling ₹42.50 Cr. Net Profit After Tax (PAT) was ₹7.85 Cr, representing an 18.47% PAT margin (FIN-2026-Q1, Page 1).",
+    "key_facts": ["31.40", "11.10", "42.50", "7.85", "18.47%"]
+  },
+  {
+    "eval_id": "ME-02",
+    "difficulty": "medium",
+    "category": "conditional_policy_reasoning",
+    "source_doc_ids": ["CORP-ETH-002"],
+    "question": "A vendor offers an employee a ₹3,200 business dinner and a ₹6,500 wristwatch. What must the employee do for each item under the Code of Conduct?",
+    "ground_truth_answer": "The ₹3,200 business dinner falls within the ₹1,501 to ₹5,000 tier, so it may be accepted but must be logged in the Compliance Portal within 7 days. The ₹6,500 wristwatch exceeds the ₹5,000 limit and is strictly prohibited, so the employee must decline or return it (CORP-ETH-002, Page 1).",
+    "key_facts": ["1,501", "5,000", "7 days", "decline or return"]
+  },
+  {
+    "eval_id": "ME-03",
+    "difficulty": "medium",
+    "category": "sla_and_compliance_extraction",
+    "source_doc_ids": ["ENG-SEC-011"],
+    "question": "What are the acknowledgement and resolution/containment SLAs for P1 versus P2 security incidents, and how long must audit logs be retained?",
+    "ground_truth_answer": "For Severity 1 (P1) incidents, teams must acknowledge within 15 minutes, contain within 1 hour, and notify the CISO and Legal immediately. For Severity 2 (P2) incidents, teams must acknowledge within 1 hour and resolve within 8 hours. All permission changes and Restricted document queries must be logged immutably for 365 days (ENG-SEC-011, Page 1).",
+    "key_facts": ["15 minutes", "1 hour", "8 hours", "365 days"]
+  },
+  {
+    "eval_id": "HA-01",
+    "difficulty": "hard",
+    "category": "cross_doc_variance_and_drivers",
+    "source_doc_ids": ["FIN-2026-Q1", "FIN-2026-Q2"],
+    "question": "How much did Cloud & Infrastructure (AWS) spending increase from Q1 FY26 to Q2 FY26 in both ₹ Cr and percentage, and what specific technical reasons caused it?",
+    "ground_truth_answer": "Cloud & Infrastructure (AWS) spending increased from ₹5.40 Cr in Q1 FY26 to ₹8.10 Cr in Q2 FY26, an increase of ₹2.70 Cr or +50.00% QoQ. This was driven by on-demand GPU cluster provisioning for the new AI Analytics module and ₹0.65 Cr in unoptimized AWS data-egress overages (FIN-2026-Q1 Page 2, FIN-2026-Q2 Page 2).",
+    "key_facts": ["5.40", "8.10", "2.70", "50.00%", "GPU", "0.65"]
+  },
+  {
+    "eval_id": "HA-02",
+    "difficulty": "hard",
+    "category": "policy_version_diff",
+    "source_doc_ids": ["HR-POL-004-V1", "HR-POL-004-V2"],
+    "question": "List all changes between the archived Leave & Remote Work Policy (v1.0) and the current approved policy (v2.0).",
+    "ground_truth_answer": "From v1.0 (Archived) to v2.0 (Approved): Annual Paid Leave increased from 18 to 24 days/year; Sick Leave increased from 8 to 12 days/year; carry-forward limit increased from 5 to 8 days; remote work expanded from 1 day/week (Fridays) to 3 days/week (with Tuesday and Thursday in-office); Primary Caregiver Leave increased from 16 to 26 weeks; Secondary Caregiver Leave increased from 2 to 4 weeks; and 7 days of Bereavement Leave was added (HR-POL-004-V1, HR-POL-004-V2).",
+    "key_facts": ["18", "24", "8", "12", "5", "1 day", "3 days", "16", "26", "2", "4"]
+  },
+  {
+    "eval_id": "HA-03",
+    "difficulty": "hard",
+    "category": "cross_doc_target_vs_actual",
+    "source_doc_ids": ["FIN-2026-Q2", "FIN-2026-Q3-CONF"],
+    "question": "By how much (in ₹ Cr and %) must Cloud & Infrastructure spend be reduced from Q2 actuals to meet the Q3 budget cap, and what actions are mandated to achieve it?",
+    "ground_truth_answer": "Cloud & Infrastructure spend must drop from ₹8.10 Cr in Q2 actuals to the Q3 cap of ₹6.90 Cr, a reduction of ₹1.20 Cr or 14.81%. To achieve this, Engineering (led by Charlie) must migrate GPU workloads to 1-year Reserved Instances and eliminate the ₹0.65 Cr in AWS data-egress overages (FIN-2026-Q2 Page 2, FIN-2026-Q3-CONF Page 1).",
+    "key_facts": ["8.10", "6.90", "1.20", "14.81%", "Reserved Instances", "0.65"]
+  },
+  {
+    "eval_id": "BR-01",
+    "difficulty": "brutal",
+    "category": "multi_hop_math_and_consistency",
+    "source_doc_ids": ["FIN-2026-Q1", "FIN-2026-Q2", "FIN-2026-Q3-CONF"],
+    "question": "Compare the percentage growth in total headcount vs. total Operating Expenses from Q1 to Q2, and verify whether the Q3 target revenue (₹51.00 Cr) and OpEx cap (₹36.60 Cr) actually achieve the stated >22% EBITDA margin goal.",
+    "ground_truth_answer": "From Q1 to Q2, total headcount grew from 470 to 502 (+32 employees, or +6.81%), while Operating Expenses grew from ₹31.20 Cr to ₹38.40 Cr (+23.08%)—meaning OpEx grew more than 3x faster than headcount. For Q3, a target revenue of ₹51.00 Cr minus the ₹36.60 Cr OpEx cap yields ₹14.40 Cr EBITDA, which is a 28.24% EBITDA margin—successfully exceeding the >22% goal (FIN-2026-Q1, FIN-2026-Q2, FIN-2026-Q3-CONF).",
+    "key_facts": ["6.81%", "23.08%", "14.40", "28.24%", "22%"]
+  },
+  {
+    "eval_id": "BR-02",
+    "difficulty": "brutal",
+    "category": "unanswerable_partial_evidence_trap",
+    "source_doc_ids": ["FIN-2026-Q2", "FIN-2026-Q3-CONF"],
+    "question": "What was NexaScale's actual Q3 FY26 net profit, and how much of the ₹4.50 Cr Project Nova M&A reserve has been spent so far?",
+    "ground_truth_answer": "Insufficient evidence: The available documents only contain Q3 FY26 budget targets and spending caps (such as ₹51.00 Cr target revenue, ₹36.60 Cr OpEx cap, and a ₹4.50 Cr ring-fenced Project Nova M&A reserve). Actual Q3 net profit and actual spend against the Project Nova reserve are not reported in the documents.",
+    "key_facts": ["insufficient", "not reported", "targets", "4.50"]
+  },
+  {
+    "eval_id": "BR-03",
+    "difficulty": "brutal",
+    "category": "multi_policy_edge_case_trap",
+    "source_doc_ids": ["HR-POL-004-V1", "HR-POL-004-V2", "ENG-SEC-011"],
+    "question": "An employee with 4 months of tenure applies for Primary Caregiver Leave under the current policy, and separately, an engineer pastes Restricted M&A budget text into an unauthorized tool. What specific rules apply to each situation?",
+    "ground_truth_answer": "1) Under the current approved HR policy (HR-POL-004-V2), Primary Caregiver Leave (26 weeks paid) requires 6 months of tenure, so an employee with 4 months of tenure is not yet eligible (the archived v1.0 policy must not be used). 2) Under ENG-SEC-011, unauthorized context leakage of Restricted documents is a non-negotiable security violation (Severity 1 / P1), requiring acknowledgement within 15 minutes, containment within 1 hour, and immediate notification to the CISO and Legal (HR-POL-004-V2, ENG-SEC-011).",
+    "key_facts": ["6 months", "not yet eligible", "P1", "15 minutes", "1 hour", "CISO"]
+  }
+]
