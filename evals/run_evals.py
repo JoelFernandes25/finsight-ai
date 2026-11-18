@@ -55,12 +55,13 @@ def run_eval(smoke_test: bool = False) -> None:
             api_key=os.getenv("OPENROUTER_API_KEY"),
             base_url="https://openrouter.ai/api/v1",
             temperature=0,
-            max_tokens=1024,
+            max_tokens=700,
         )
         for item in rows_to_run:
             context = build_context(item["source_doc_ids"], pages)
             user_msg = f"<context>\n{context}\n</context>\n\nQuestion: {item['question']}"
 
+            answer = ""
             start = time.time()
             try:
                 resp = llm.invoke([("system", SYSTEM_PROMPT), ("user", user_msg)])
@@ -72,7 +73,10 @@ def run_eval(smoke_test: bool = False) -> None:
                 correct, reason = False, f"error: {exc}"
             latency = round(time.time() - start, 2)
 
-            print(f"{model_name:18s} | {item['eval_id']} | {item['difficulty']:6s} | {correct} | {reason} ({latency}s)")
+            print(f"\n{model_name} | {item['eval_id']} ({item['difficulty']}) -> {correct} | {reason} ({latency}s)")
+            print(f"  Q: {item['question']}")
+            print(f"  A: {answer[:250]}{'...' if len(answer) > 250 else ''}")
+
             results.append({
                 "model": model_name,
                 "id": item["eval_id"],
@@ -80,12 +84,16 @@ def run_eval(smoke_test: bool = False) -> None:
                 "correct": str(correct).upper(),
                 "reason": reason,
                 "latency_s": latency,
+                "question": item["question"],
+                "ground_truth": item["ground_truth_answer"],
+                "model_answer": answer,
             })
             time.sleep(2)
 
     out_path = Path("evals/results.csv")
+    fieldnames = ["model", "id", "difficulty", "correct", "reason", "latency_s", "question", "ground_truth", "model_answer"]
     with out_path.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=["model", "id", "difficulty", "correct", "reason", "latency_s"])
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(results)
     print(f"\nSaved {len(results)} rows to {out_path}")
@@ -96,7 +104,7 @@ def run_eval(smoke_test: bool = False) -> None:
         passed = sum(1 for r in m_rows if r["correct"] == "TRUE")
         pct = round((passed / len(m_rows)) * 100, 1) if m_rows else 0.0
         avg_lat = round(sum(r["latency_s"] for r in m_rows) / len(m_rows), 2) if m_rows else 0.0
-        print(f"{model_name:18s} | {passed}/{len(m_rows)} ({pct:5.1f}%) | avg {avg_lat}s")
+        print(f"{model_name:20s} | {passed}/{len(m_rows)} ({pct:5.1f}%) | avg {avg_lat}s")
 
 
 if __name__ == "__main__":
