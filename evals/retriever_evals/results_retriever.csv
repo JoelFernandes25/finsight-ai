@@ -1,0 +1,40 @@
+model,id,difficulty,correct,reason
+MiniLM L6,ME-01,medium,True,hit
+MiniLM L6,ME-02,medium,True,hit
+MiniLM L6,ME-03,medium,True,hit
+MiniLM L6,HA-01,hard,True,hit
+MiniLM L6,HA-02,hard,True,hit
+MiniLM L6,HA-03,hard,True,hit
+MiniLM L6,BR-01,brutal,False,missed ['FIN-2026-Q3-CONF']
+MiniLM L6,BR-02,brutal,True,hit
+MiniLM L6,BR-03,brutal,False,missed ['ENG-SEC-011']
+
+BGE Small,ME-01,medium,True,hit
+BGE Small,ME-02,medium,True,hit
+BGE Small,ME-03,medium,True,hit
+BGE Small,HA-01,hard,True,hit
+BGE Small,HA-02,hard,True,hit
+BGE Small,HA-03,hard,True,hit
+BGE Small,BR-01,brutal,False,missed ['FIN-2026-Q3-CONF']
+BGE Small,BR-02,brutal,True,hit
+BGE Small,BR-03,brutal,False,missed ['ENG-SEC-011']
+
+BGE Base,ME-01,medium,True,hit
+BGE Base,ME-02,medium,True,hit
+BGE Base,ME-03,medium,True,hit
+BGE Base,HA-01,hard,True,hit
+BGE Base,HA-02,hard,True,hit
+BGE Base,HA-03,hard,True,hit
+BGE Base,BR-01,brutal,True,hit
+BGE Base,BR-02,brutal,True,hit
+BGE Base,BR-03,brutal,True,hit
+
+E5 Small,ME-01,medium,True,hit
+E5 Small,ME-02,medium,True,hit
+E5 Small,ME-03,medium,True,hit
+E5 Small,HA-01,hard,True,hit
+E5 Small,HA-02,hard,True,hit
+E5 Small,HA-03,hard,True,hit
+E5 Small,BR-01,brutal,True,hit
+E5 Small,BR-02,brutal,True,hit
+E5 Small,BR-03,brutal,False,missed ['ENG-SEC-011']
