@@ -7,8 +7,8 @@ from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 
 from src.notebook.loader import load_pdfs
-from evals.evals_openrouter_slug import MODELS
-from evals.evals_evaluator import evaluate_answer
+from evals.model_evals.evals_openrouter_slug import MODELS
+from evals.model_evals.evals_evaluator import evaluate_answer
 
 load_dotenv()
 
