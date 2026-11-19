@@ -1,0 +1,113 @@
+[
+  {
+    "doc_id": "FIN-2026-Q1",
+    "filename": "FIN_Q1_FY26_Financial_Report.pdf",
+    "title": "Q1 FY26 Financial Performance Report",
+    "department": "Finance",
+    "owner": "Alice Menon (VP Finance)",
+    "version": "1.0",
+    "status": "Approved",
+    "confidentiality": "Department",
+    "allowed_departments": [
+      "Finance",
+      "Executive"
+    ],
+    "explicit_user_grants": [],
+    "supersedes": null
+  },
+  {
+    "doc_id": "FIN-2026-Q2",
+    "filename": "FIN_Q2_FY26_Financial_Report.pdf",
+    "title": "Q2 FY26 Financial Performance Report",
+    "department": "Finance",
+    "owner": "Alice Menon (VP Finance)",
+    "version": "1.0",
+    "status": "Approved",
+    "confidentiality": "Department",
+    "allowed_departments": [
+      "Finance",
+      "Executive"
+    ],
+    "explicit_user_grants": [],
+    "supersedes": null
+  },
+  {
+    "doc_id": "FIN-2026-Q3-CONF",
+    "filename": "FIN_Q3_Budget_Forecast_Confidential.pdf",
+    "title": "Q3 FY26 Confidential Budget & Cost Containment Plan",
+    "department": "Finance",
+    "owner": "Alice Menon (VP Finance)",
+    "version": "1.0",
+    "status": "Approved",
+    "confidentiality": "Restricted",
+    "allowed_departments": [
+      "Executive"
+    ],
+    "explicit_user_grants": [
+      "alice@nexascale.in",
+      "charlie@nexascale.in"
+    ],
+    "supersedes": null
+  },
+  {
+    "doc_id": "HR-POL-004-V1",
+    "filename": "HR_Leave_Remote_Policy_v1_Archived.pdf",
+    "title": "Employee Leave & Remote Work Policy (v1.0)",
+    "department": "HR",
+    "owner": "Priya Nair (Head of People)",
+    "version": "1.0",
+    "status": "Archived",
+    "confidentiality": "All-Company",
+    "allowed_departments": [
+      "All"
+    ],
+    "explicit_user_grants": [],
+    "supersedes": null
+  },
+  {
+    "doc_id": "HR-POL-004-V2",
+    "filename": "HR_Leave_Remote_Policy_v2_Approved.pdf",
+    "title": "Employee Leave & Remote Work Policy (v2.0)",
+    "department": "HR",
+    "owner": "Priya Nair (Head of People)",
+    "version": "2.0",
+    "status": "Approved",
+    "confidentiality": "All-Company",
+    "allowed_departments": [
+      "All"
+    ],
+    "explicit_user_grants": [],
+    "supersedes": "HR-POL-004-V1"
+  },
+  {
+    "doc_id": "CORP-ETH-002",
+    "filename": "CORP_Code_of_Conduct_Ethics_v2.pdf",
+    "title": "Code of Business Conduct & Ethics",
+    "department": "HR",
+    "owner": "General Counsel",
+    "version": "2.0",
+    "status": "Approved",
+    "confidentiality": "All-Company",
+    "allowed_departments": [
+      "All"
+    ],
+    "explicit_user_grants": [],
+    "supersedes": null
+  },
+  {
+    "doc_id": "ENG-SEC-011",
+    "filename": "ENG_InfoSec_Access_Rules_v1.pdf",
+    "title": "Information Security & Document Access Control Rules",
+    "department": "Engineering",
+    "owner": "Charlie Rao (Staff Security Engineer)",
+    "version": "1.2",
+    "status": "Approved",
+    "confidentiality": "Department",
+    "allowed_departments": [
+      "Engineering",
+      "Executive"
+    ],
+    "explicit_user_grants": [],
+    "supersedes": null
+  }
+]

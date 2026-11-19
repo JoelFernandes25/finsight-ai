@@ -31,3 +31,5 @@ def load_pdfs(pdfs_dir: Path = Path("data/pdfs")) -> list[Document]:
                     )
                 )
     return all_docs
+docs = load_pdfs()
+print(docs[0])
