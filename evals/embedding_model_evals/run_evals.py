@@ -6,8 +6,8 @@ from langchain_community.vectorstores import FAISS
 
 from src.notebook.loader import load_pdfs
 from src.notebook.chunker import chunk_documents
-from evals.retriever_evals.embed_hf_slug import EMBEDDING_MODELS
-from evals.retriever_evals.retriever_evaluator import evaluate_retrieval
+from evals.embedding_model_evals.embed_hf_slug import EMBEDDING_MODELS
+from evals.embedding_model_evals.retriever_evaluator import evaluate_retrieval
 
 dataset = json.loads(Path("golden/model_eval_dataset.json").read_text(encoding="utf-8"))
 records = json.loads(Path("RBAC/documents_metadata.json").read_text(encoding="utf-8"))
