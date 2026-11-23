@@ -24,16 +24,3 @@ def build_vectorstore():
         chunk.metadata["doc_id"] = file_to_doc_id[fname]
 
     return Chroma.from_documents(chunks, emb, persist_directory=CHROMA_DIR)
-
-
-def retriever(query: str, user: dict, k: int = 4):
-    allowed = get_allowed_docs(user)
-    if not allowed:
-        return []
-
-    vs = Chroma(persist_directory=CHROMA_DIR, embedding_function=emb)
-    return vs.similarity_search(
-        query,
-        k=k,
-        filter={"doc_id": {"$in": allowed}},
-    )
