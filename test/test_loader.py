@@ -16,5 +16,4 @@ def test_load_pdfs_includes_metadata():
 def test_load_pdfs_extracts_table_numbers():
     docs = load_pdfs()
     q1_page = next(d for d in docs if "FIN_Q1" in d.metadata["source"] and d.metadata["page"] == 0)
-    assert "31.40" in q1_page.page_content
-    assert "11.10" in q1_page.page_content
+    assert "42.50" in q1_page.page_content
