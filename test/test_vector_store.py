@@ -1,5 +1,6 @@
 from pathlib import Path
-from src.notebook.vector_store import build_vectorstore, retriever
+from src.notebook.vector_store import build_vectorstore
+from src.notebook.retriever import retriever
 
 if not Path("chroma_db").exists():
     build_vectorstore()

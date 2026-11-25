@@ -43,12 +43,12 @@ def run(retriever_fn):
     result = evaluate(
         test_cases=test_cases,
         metrics=metrics,
-        async_config=AsyncConfig(run_async=False),
+        async_config=AsyncConfig(run_async=False), # this makes the eavluet run one at a tie with 3 sec gap as written in harness code
         hyperparameters={
             "retriever": "chroma_rbac",
             "embedding_model": "BAAI/bge-base-en-v1.5",
             "chunk_size": 850,
-            "chunk_overlap": 125,
+            "chunk_overlap": 150,
             "top_k": 4,
             "judge_model": "openai/gpt-oss-120b",
             "golden_set": GOLDEN_PATH,
