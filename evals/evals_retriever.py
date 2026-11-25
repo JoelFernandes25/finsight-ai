@@ -10,7 +10,7 @@ from src.notebook.harness import GroqJudge, load_goldens, summarize_by_metric, p
 
 load_dotenv()
 
-GOLDEN_PATH = "golden/golden_retreiever.json"  # Update if you renamed it to golden_retriever.json
+GOLDEN_PATH = "golden/golden_retreiever.json"  
 JUDGE_MODEL = GroqJudge("openai/gpt-oss-120b")
 THRESHOLD = 0.7
 

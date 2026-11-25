@@ -1,5 +1,8 @@
+import asyncio
 import json
+import time
 from deepeval.models import DeepEvalBaseLLM
+from groq import RateLimitError
 from langchain_groq import ChatGroq
 
 
@@ -12,14 +15,20 @@ class GroqJudge(DeepEvalBaseLLM):
         return self.client
 
     def generate(self, prompt: str) -> str:
+        for attempt in range(4):
+            try:
+                time.sleep(3)
+                return self.client.invoke(prompt).content or ""
+            except RateLimitError:
+                time.sleep(10 * (attempt + 1))
         return self.client.invoke(prompt).content or ""
 
     async def a_generate(self, prompt: str) -> str:
-        resp = await self.client.ainvoke(prompt)
-        return resp.content or ""
+        return await asyncio.to_thread(self.generate, prompt)
 
     def get_model_name(self) -> str:
         return self.model_name
+
 
 
 def load_goldens(path):
