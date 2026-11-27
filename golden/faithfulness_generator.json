@@ -1,0 +1,89 @@
+[
+  {
+    "id": "GEN-01",
+    "difficulty": "medium",
+    "category": "single_doc_extraction",
+    "gold_doc_ids": [
+      "FIN-2026-Q1"
+    ],
+    "question": "In Q1 FY26, what was the revenue split between Enterprise SaaS Subscriptions and Implementation & Managed Services, and what was the Net Profit After Tax (PAT) margin?",
+    "expected_answer": "In Q1 FY26, Enterprise SaaS Subscriptions generated ₹31.40 Cr and Implementation & Managed Services generated ₹11.10 Cr (totaling ₹42.50 Cr). Net Profit After Tax (PAT) was ₹7.85 Cr, which is an 18.47% PAT margin (FIN-2026-Q1, Page 1)."
+  },
+  {
+    "id": "GEN-02",
+    "difficulty": "medium",
+    "category": "conditional_policy",
+    "gold_doc_ids": [
+      "CORP-ETH-002"
+    ],
+    "question": "A vendor offers an employee a ₹3,200 business dinner and a ₹6,500 wristwatch. What must the employee do for each item under the Code of Conduct?",
+    "expected_answer": "The ₹3,200 business dinner falls in the ₹1,501 to ₹5,000 tier, so it must be logged in the Compliance Portal within 7 days. The ₹6,500 wristwatch exceeds ₹5,000 and is strictly prohibited, so the employee must decline or return it (CORP-ETH-002, Page 1)."
+  },
+  {
+    "id": "GEN-03",
+    "difficulty": "medium",
+    "category": "version_awareness",
+    "gold_doc_ids": [
+      "HR-POL-004-V1",
+      "HR-POL-004-V2"
+    ],
+    "question": "What is our current annual paid leave and remote work policy?",
+    "expected_answer": "Under the current approved policy (HR-POL-004-V2, Page 1), full-time employees receive 24 days of Annual Paid Leave per year and may work remotely up to 3 days per week, with Tuesday and Thursday as core in-office days."
+  },
+  {
+    "id": "GEN-04",
+    "difficulty": "hard",
+    "category": "cross_doc_math",
+    "gold_doc_ids": [
+      "FIN-2026-Q1",
+      "FIN-2026-Q2"
+    ],
+    "question": "Compare Q1 and Q2 FY26 operating expenses, calculate the percentage change, and explain the main drivers.",
+    "expected_answer": "Operating expenses rose from ₹31.20 Cr in Q1 to ₹38.40 Cr in Q2 (+₹7.20 Cr, or +23.08% QoQ). Main drivers were Cloud & Infrastructure (+₹2.70 Cr / +50.00% from GPU provisioning and ₹0.65 Cr AWS egress overages), Engineering Payroll (+₹2.60 Cr from 24 new hires), Sales & Marketing (+₹1.50 Cr for the Enterprise Summit), and G&A (+₹0.40 Cr) (FIN-2026-Q1, Page 1; FIN-2026-Q2, Pages 1-2)."
+  },
+  {
+    "id": "GEN-05",
+    "difficulty": "hard",
+    "category": "cross_doc_math_actions",
+    "gold_doc_ids": [
+      "FIN-2026-Q2",
+      "FIN-2026-Q3-CONF"
+    ],
+    "question": "By how much (in ₹ Cr and %) must Cloud & Infrastructure spend be reduced from Q2 actuals to meet the Q3 budget cap, and what actions are mandated?",
+    "expected_answer": "Cloud & Infrastructure spend must drop from ₹8.10 Cr in Q2 to the ₹6.90 Cr Q3 cap, a reduction of ₹1.20 Cr (-14.81%). Engineering must migrate GPU workloads to 1-year Reserved Instances and eliminate ₹0.65 Cr in AWS data-egress overages (FIN-2026-Q2, Page 2; FIN-2026-Q3-CONF, Page 1)."
+  },
+  {
+    "id": "GEN-06",
+    "difficulty": "hard",
+    "category": "policy_conflict_and_sla",
+    "gold_doc_ids": [
+      "HR-POL-004-V2",
+      "ENG-SEC-011"
+    ],
+    "question": "An employee with 4 months of tenure applies for Primary Caregiver Leave under the current policy, and separately, an engineer pastes Restricted M&A budget text into an unauthorized tool. What rules apply to each?",
+    "expected_answer": "1) Under HR-POL-004-V2 (Page 1), Primary Caregiver Leave (26 weeks paid) requires 6 months of tenure, so an employee with 4 months is not yet eligible. 2) Under ENG-SEC-011 (Page 1), pasting Restricted text into an unauthorized tool violates Zero Unauthorized Context Leakage and is a P1 incident requiring acknowledgement within 15 minutes, containment within 1 hour, and immediate notification to the CISO and Legal."
+  },
+  {
+    "id": "GEN-07",
+    "difficulty": "brutal",
+    "category": "multi_hop_math_consistency",
+    "gold_doc_ids": [
+      "FIN-2026-Q1",
+      "FIN-2026-Q2",
+      "FIN-2026-Q3-CONF"
+    ],
+    "question": "Compare the percentage growth in total headcount vs. total Operating Expenses from Q1 to Q2, and verify whether Q3 target revenue (₹51.00 Cr) and OpEx cap (₹36.60 Cr) achieve the >22% EBITDA margin goal.",
+    "expected_answer": "From Q1 to Q2, headcount grew from 470 to 502 (+6.81%) while Operating Expenses grew from ₹31.20 Cr to ₹38.40 Cr (+23.08%). For Q3, ₹51.00 Cr target revenue minus ₹36.60 Cr OpEx cap gives ₹14.40 Cr EBITDA, which is a 28.24% EBITDA margin—successfully exceeding the >22% goal (FIN-2026-Q1, Page 1; FIN-2026-Q2, Page 2; FIN-2026-Q3-CONF, Page 1)."
+  },
+  {
+    "id": "GEN-08",
+    "difficulty": "brutal",
+    "category": "insufficient_evidence",
+    "gold_doc_ids": [
+      "FIN-2026-Q2",
+      "FIN-2026-Q3-CONF"
+    ],
+    "question": "What was NexaScale's actual Q3 FY26 net profit, and how much of the ₹4.50 Cr Project Nova M&A reserve has been spent so far?",
+    "expected_answer": "Insufficient evidence: the documents only contain Q3 FY26 budget targets and caps (including the ₹4.50 Cr ring-fenced Project Nova reserve), not actual Q3 net profit or actual reserve spend."
+  }
+]
