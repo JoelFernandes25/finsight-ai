@@ -33,20 +33,25 @@ Answer:"""
 )
 
 
-def generate(query: str, context: list[str]) -> str:
+def generate(query: str, context: list[str] | str, return_trace: bool = False):
     """Generate a grounded answer from query and context chunks (no retriever)."""
-    context_text = "\n\n".join(context)
+    context_text = context if isinstance(context, str) else "\n\n".join(context)
     messages = prompt.format_messages(question=query, context=context_text)
 
+    called_tools = []
     resp = llm.invoke(messages)
     while resp.tool_calls:
         messages.append(resp)
         for tc in resp.tool_calls:
+            called_tools.append({"name": tc["name"], "args": tc["args"]})
             result = tools_by_name[tc["name"]].invoke(tc["args"])
             messages.append({"role": "tool", "content": str(result), "tool_call_id": tc["id"]})
         resp = llm.invoke(messages)
 
-    return resp.content or ""
+    answer = resp.content or ""
+    if return_trace:
+        return answer, called_tools
+    return answer
 
 
 def generate_stream(query: str, context: list[str]):
@@ -54,7 +59,6 @@ def generate_stream(query: str, context: list[str]):
     context_text = "\n\n".join(context)
     messages = prompt.format_messages(question=query, context=context_text)
 
-    # Run any needed calculator tools first, then stream the final response
     resp = llm.invoke(messages)
     if resp.tool_calls:
         while resp.tool_calls:

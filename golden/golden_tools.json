@@ -1,0 +1,111 @@
+[
+  {
+    "id": "TOOL-01",
+    "category": "pct_change",
+    "question": "What was the percentage change in Total Operating Expenses from Q1 FY26 to Q2 FY26?",
+    "context": "[doc_id=FIN-2026-Q1 | page=1]\nQ1 FY26 Financial Summary: Enterprise SaaS Subscriptions: ₹31.40 Cr | Total Revenue: ₹42.50 Cr | Total Operating Expenses (OpEx): ₹31.20 Cr | Net Profit After Tax (PAT): ₹7.85 Cr.\n\n[doc_id=FIN-2026-Q2 | page=1]\nQ2 FY26 Financial Summary: Total Operating Expenses (OpEx): ₹38.40 Cr.",
+    "expected_tools": [
+      "pct_change"
+    ],
+    "expected_numbers": [
+      31.2,
+      38.4
+    ],
+    "expected_answer_contains": [
+      "23.08"
+    ],
+    "allow_extra_tools": false
+  },
+  {
+    "id": "TOOL-02",
+    "category": "difference",
+    "question": "By how many crores did Total Operating Expenses increase from Q1 FY26 to Q2 FY26?",
+    "context": "[doc_id=FIN-2026-Q1 | page=1]\nQ1 FY26 Total Operating Expenses (OpEx): ₹31.20 Cr.\n\n[doc_id=FIN-2026-Q2 | page=1]\nQ2 FY26 Total Operating Expenses (OpEx): ₹38.40 Cr.",
+    "expected_tools": [
+      "difference"
+    ],
+    "expected_numbers": [
+      38.4,
+      31.2
+    ],
+    "expected_answer_contains": [
+      "7.20",
+      "7.2"
+    ],
+    "allow_extra_tools": false
+  },
+  {
+    "id": "TOOL-03",
+    "category": "multi_step_margin",
+    "question": "Given Q3 target revenue of ₹51.00 Cr and an OpEx cap of ₹36.60 Cr, calculate the EBITDA margin percentage and check if it exceeds 22%.",
+    "context": "[doc_id=FIN-2026-Q3-CONF | page=1]\nQ3 FY26 Confidential Budget Plan: Target Revenue: ₹51.00 Cr | OpEx Cap: ₹36.60 Cr | Cloud & Infrastructure (AWS) Spend Cap: ₹6.90 Cr | EBITDA Margin Goal: >22%.",
+    "expected_tools": [
+      "difference",
+      "margin_pct"
+    ],
+    "expected_numbers": [
+      51,
+      36.6
+    ],
+    "expected_answer_contains": [
+      "28.24"
+    ],
+    "allow_extra_tools": false
+  },
+  {
+    "id": "TOOL-04",
+    "category": "sum_values",
+    "question": "What is the combined Total Operating Expenses across Q1 FY26 and Q2 FY26?",
+    "context": "[doc_id=FIN-2026-Q1 | page=1]\nQ1 FY26 Total Operating Expenses (OpEx): ₹31.20 Cr.\n\n[doc_id=FIN-2026-Q2 | page=1]\nQ2 FY26 Total Operating Expenses (OpEx): ₹38.40 Cr.",
+    "expected_tools": [
+      "sum_values"
+    ],
+    "expected_numbers": [
+      31.2,
+      38.4
+    ],
+    "expected_answer_contains": [
+      "69.60",
+      "69.6"
+    ],
+    "allow_extra_tools": false
+  },
+  {
+    "id": "TOOL-05",
+    "category": "create_chart",
+    "question": "Create a bar chart comparing Q1 FY26 OpEx (₹31.20 Cr) and Q2 FY26 OpEx (₹38.40 Cr).",
+    "context": "[doc_id=FIN-2026-Q1 | page=1]\nQ1 FY26 Total Operating Expenses (OpEx): ₹31.20 Cr.\n\n[doc_id=FIN-2026-Q2 | page=1]\nQ2 FY26 Total Operating Expenses (OpEx): ₹38.40 Cr.",
+    "expected_tools": [
+      "create_chart"
+    ],
+    "expected_numbers": [
+      31.2,
+      38.4
+    ],
+    "expected_answer_contains": [],
+    "allow_extra_tools": false
+  },
+  {
+    "id": "TOOL-06",
+    "category": "no_tool_policy",
+    "question": "Under the Leave & Remote Work Policy, how many days of Annual Paid Leave and remote work per week do employees get?",
+    "context": "[doc_id=HR-POL-004-V2 | page=1]\nLeave & Remote Work Policy (Approved): Employees receive 24 days of Annual Paid Leave, 12 days of Sick & Wellness Leave, and may work remotely up to 3 days per week.",
+    "expected_tools": [],
+    "expected_numbers": [],
+    "expected_answer_contains": [
+      "24",
+      "3"
+    ],
+    "allow_extra_tools": false
+  },
+  {
+    "id": "TOOL-07",
+    "category": "no_tool_missing_data",
+    "question": "What was the Q4 FY26 Total Revenue?",
+    "context": "[doc_id=FIN-2026-Q1 | page=1]\nQ1 FY26 Financial Summary: Enterprise SaaS Subscriptions: ₹31.40 Cr | Total Revenue: ₹42.50 Cr | Net PAT: ₹7.85 Cr.",
+    "expected_tools": [],
+    "expected_numbers": [],
+    "expected_answer_contains": [],
+    "allow_extra_tools": false
+  }
+]
