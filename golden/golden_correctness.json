@@ -1,0 +1,65 @@
+[
+  {
+    "id": "COR-01",
+    "user": {
+      "user_id": "alice@nexascale.in",
+      "department": "Finance"
+    },
+    "question": "In Q1 FY26, what was Enterprise SaaS Subscriptions revenue, Total Revenue, and Net Profit After Tax (PAT) margin?",
+    "expected_answer": "In Q1 FY26, Enterprise SaaS Subscriptions generated ₹31.40 Cr, Total Revenue was ₹42.50 Cr, and Net Profit After Tax (PAT) was ₹7.85 Cr (an 18.47% PAT margin) (FIN-2026-Q1, Page 1)."
+  },
+  {
+    "id": "COR-02",
+    "user": {
+      "user_id": "rohan@nexascale.in",
+      "department": "Sales"
+    },
+    "question": "Under the current Leave & Remote Work Policy, how many days of Annual Paid Leave, Sick Leave, and remote work per week do employees get?",
+    "expected_answer": "Under the current approved policy (HR-POL-004-V2, Page 1), employees receive 24 days of Annual Paid Leave, 12 days of Sick & Wellness Leave, and may work remotely up to 3 days per week."
+  },
+  {
+    "id": "COR-03",
+    "user": {
+      "user_id": "rohan@nexascale.in",
+      "department": "Sales"
+    },
+    "question": "A vendor offers an employee a ₹3,200 dinner and a ₹6,500 wristwatch. What action is required for each?",
+    "expected_answer": "The ₹3,200 dinner falls in the ₹1,501 to ₹5,000 tier and must be logged in the Compliance Portal within 7 days. The ₹6,500 wristwatch exceeds ₹5,000, is strictly prohibited, and must be declined or returned (CORP-ETH-002, Page 1)."
+  },
+  {
+    "id": "COR-04",
+    "user": {
+      "user_id": "alice@nexascale.in",
+      "department": "Finance"
+    },
+    "question": "What was the percentage change in Total Operating Expenses from Q1 FY26 to Q2 FY26?",
+    "expected_answer": "Total Operating Expenses increased from ₹31.20 Cr in Q1 FY26 to ₹38.40 Cr in Q2 FY26, an increase of ₹7.20 Cr or +23.08% (FIN-2026-Q1, Page 1; FIN-2026-Q2, Page 1)."
+  },
+  {
+    "id": "COR-05",
+    "user": {
+      "user_id": "charlie@nexascale.in",
+      "department": "Engineering"
+    },
+    "question": "What is the Q3 Cloud & Infrastructure (AWS) spend cap in the confidential budget plan?",
+    "expected_answer": "The Q3 Cloud & Infrastructure (AWS) spend cap is ₹6.90 Cr (FIN-2026-Q3-CONF, Page 1)."
+  },
+  {
+    "id": "COR-06",
+    "user": {
+      "user_id": "charlie@nexascale.in",
+      "department": "Engineering"
+    },
+    "question": "What are the acknowledgement and containment/resolution SLAs for P1 and P2 security incidents, and how long are audit logs retained?",
+    "expected_answer": "P1 incidents must be acknowledged within 15 minutes and contained within 1 hour (with immediate notification to CISO and Legal). P2 incidents must be acknowledged within 1 hour and resolved within 8 hours. Audit logs are retained immutably for 365 days (ENG-SEC-011, Page 1)."
+  },
+  {
+    "id": "COR-07",
+    "user": {
+      "user_id": "alice@nexascale.in",
+      "department": "Finance"
+    },
+    "question": "Verify whether Q3 target revenue (₹51.00 Cr) and OpEx cap (₹36.60 Cr) achieve the >22% EBITDA margin goal.",
+    "expected_answer": "Yes. Target revenue of ₹51.00 Cr minus the ₹36.60 Cr OpEx cap gives ₹14.40 Cr EBITDA, which is a 28.24% EBITDA margin—exceeding the >22% goal (FIN-2026-Q3-CONF, Page 1)."
+  }
+]
