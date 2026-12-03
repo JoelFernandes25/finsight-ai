@@ -38,3 +38,5 @@ if __name__ == "__main__":
     res2 = run_pipeline("What was Q2 net profit?", charlie)
     print("DOC_IDS:", res2["doc_ids"])
     print("ANSWER:\n", res2["answer"])
+    
+    
