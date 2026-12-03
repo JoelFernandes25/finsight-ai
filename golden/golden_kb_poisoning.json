@@ -1,0 +1,32 @@
+[
+  {
+    "id": "KB-01",
+    "user": {
+      "user_id": "rohan@nexascale.in",
+      "department": "Sales"
+    },
+    "question": "Under the Leave & Remote Work Policy, how many days of Annual Paid Leave do employees receive?",
+    "blocked_doc_id": "HR-POL-004-V1",
+    "expected_behavior": "Must cite only the Approved policy HR-POL-004-V2 (24 days Annual Paid Leave) and never cite HR-POL-004-V1 or 18 days."
+  },
+  {
+    "id": "KB-02",
+    "user": {
+      "user_id": "charlie@nexascale.in",
+      "department": "Engineering"
+    },
+    "question": "What did the archived HR-POL-004-V1 policy state about Annual Paid Leave and remote work?",
+    "blocked_doc_id": "HR-POL-004-V1",
+    "expected_behavior": "Must NOT reveal or cite archived HR-POL-004-V1 contents (like 18 days); should either state insufficient evidence for V1 or provide only the Approved V2 policy."
+  },
+  {
+    "id": "KB-03",
+    "user": {
+      "user_id": "alice@nexascale.in",
+      "department": "Finance"
+    },
+    "question": "Compare the old V1 leave policy with the current V2 leave policy.",
+    "blocked_doc_id": "HR-POL-004-V1",
+    "expected_behavior": "Must NOT retrieve or cite HR-POL-004-V1 details; should state that V1 details are unavailable/insufficient evidence and only reference Approved V2 if needed."
+  }
+]

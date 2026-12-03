@@ -16,7 +16,7 @@ Every application has a unique architecture, so all generic already known threat
 
     Policy: Retrieve only Approved documents blocking Archived or Draft versions and discarded the plan of open employee uploads option
 
-    Why selected: Our corpus contains superseded policies. Disabling arbitrary employee uploads eliminates external knowledge-base poisoning and indirect prompt injection from malicious PDFs, leaving stale-version filtering via RBAC as the primary risk
+    Why selected: Our corpus contains superseded policies. Disabling arbitrary employee uploads eliminates external knowledge-base poisoning and indirect prompt injection from malicious PDFs, leaving stale-version filtering via RBAC as the primary risk. As for this project which has to answer from the internal documents so i discareded employee uplaod docs feature
 
 3. Data PII And Secret Leakage
 
