@@ -60,26 +60,25 @@ def generate(query: str, context: list[str] | str, return_trace: bool = False):
     return answer
 
 
-def generate_stream(query: str, context: list[str]):
-    """Stream the answer chunk-by-chunk for Streamlit UI and TTFT measurement."""
-    context_text = "\n\n".join(context)
+def generate_stream(query: str, context: list[str] | str):
+    """Stream every pass; run tool calls if emitted and stream the final answer."""
+    context_text = context if isinstance(context, str) else "\n\n".join(context)
     messages = prompt.format_messages(question=query, context=context_text)
 
-    resp = llm.invoke(messages)
-    if resp.tool_calls:
-        while resp.tool_calls:
-            messages.append(resp)
-            for tc in resp.tool_calls:
-                result = tools_by_name[tc["name"]].invoke(tc["args"])
-                messages.append({"role": "tool", "content": str(result), "tool_call_id": tc["id"]})
-            resp = llm.invoke(messages)
-        if resp.content:
-            yield resp.content
-        return
+    for _ in range(5):
+        gathered = None
+        for chunk in llm.stream(messages):
+            gathered = chunk if gathered is None else gathered + chunk
+            if chunk.content:
+                yield chunk.content
 
-    for chunk in llm.stream(messages):
-        if chunk.content:
-            yield chunk.content
+        if not gathered or not gathered.tool_calls:
+            break
+
+        messages.append(gathered)
+        for tc in gathered.tool_calls:
+            result = tools_by_name[tc["name"]].invoke(tc["args"])
+            messages.append({"role": "tool", "content": str(result), "tool_call_id": tc["id"]})
 
 
 if __name__ == "__main__":
