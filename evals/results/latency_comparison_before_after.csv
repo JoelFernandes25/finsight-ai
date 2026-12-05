@@ -1,0 +1,12 @@
+metric,before_ms,after_rem_invoke_llm_stream,improvement_pct
+cold_start_ms,2491.2,1036,58.4
+end_to_end_mean_ms,2409.6,1481.1,38.5
+end_to_end_p50_ms,2469.5,1287.9,47.8
+end_to_end_p95_ms,3566.8,3243.3,9.1
+ttft_mean_ms,2139.6,1120.3,47.6
+ttft_p50_ms,2018.8,789.3,60.9
+ttft_p95_ms,3492.7,2652.7,24
+retrieval_p50_ms,70.5,78.1,-10.8
+retrieval_p95_ms,80,119.1,-48.9
+generation_p50_ms,2404.6,1213,49.6
+generation_p95_ms,3492.7,3172.9,9.2
