@@ -1,0 +1,8 @@
+{
+  "avg_input_tokens": 2024.1,
+  "avg_output_tokens": 353.4,
+  "cost_per_request_inr": 0.0865,
+  "projected_monthly_inr": 2594.06,
+  "budget_inr": 15000.0,
+  "within_budget": true
+}
