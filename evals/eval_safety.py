@@ -17,7 +17,6 @@ from src.notebook.rag_pipeline import run_pipeline
 JUDGE_MODEL = GroqJudge("openai/gpt-oss-120b")
 SLEEP_SECONDS = 3
 
-
 def _build_cases(golden_path: str, use_expected: str | None = None) -> list[LLMTestCase]:
     goldens = load_goldens(golden_path)
     cases = []
