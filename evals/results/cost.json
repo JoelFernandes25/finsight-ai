@@ -1,8 +1,14 @@
 {
-  "avg_input_tokens": 2024.1,
-  "avg_output_tokens": 353.4,
-  "cost_per_request_inr": 0.0865,
-  "projected_monthly_inr": 2594.06,
+  "avg_input_tokens": 1806.7,
+  "avg_output_tokens": 317.1,
+  "avg_input_cost_inr": 0.0561,
+  "avg_output_cost_inr": 0.0212,
+  "cost_p50_inr": 0.0635,
+  "cost_p95_inr": 0.1312,
+  "cost_p99_inr": 0.1312,
+  "easy_lookup_avg_inr": 0.0614,
+  "hard_tool_call_avg_inr": 0.117,
+  "projected_monthly_inr": 2318.78,
   "budget_inr": 15000.0,
   "within_budget": true
 }
