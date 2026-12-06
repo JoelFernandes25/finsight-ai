@@ -133,4 +133,4 @@ def run_reliability() -> dict[str, float]:
 
 
 if __name__ == "__main__":
-    run_reliability()-
+    run_reliability()

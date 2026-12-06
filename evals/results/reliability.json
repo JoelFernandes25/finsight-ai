@@ -1,15 +1,15 @@
 {
   "total_requests": 16,
-  "successful": 3,
-  "failed": 13,
-  "success_rate_pct": 18.75,
-  "error_rate_pct": 81.25,
-  "timeout_rate_pct": 6.25,
-  "retry_rate_pct": 81.25,
+  "successful": 16,
+  "failed": 0,
+  "success_rate_pct": 100.0,
+  "error_rate_pct": 0.0,
+  "timeout_rate_pct": 18.75,
+  "retry_rate_pct": 0.0,
   "failure_breakdown": {
-    "rate_limit_errors": 12,
-    "timeouts": 1,
-    "llm_api_errors": 1,
+    "rate_limit_errors": 0,
+    "timeouts": 3,
+    "llm_api_errors": 0,
     "empty_outputs": 0,
     "internal_exceptions": 0
   }
