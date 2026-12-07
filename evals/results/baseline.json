@@ -1,0 +1,17 @@
+{
+  "label": "baseline chunk=700 overlap=150",
+  "created_at": "2026-12-07T09:27:06+00:00",
+  "prompt_hash": "0a43b2630845",
+  "suite_seconds": 83.7,
+  "metrics": {
+    "ops_e2e_p50_ms": 1419.6,
+    "ops_e2e_p95_ms": 3754.0,
+    "ops_retrieval_p95_ms": 239.5,
+    "ops_cost_p50_inr": 0.0645,
+    "ops_cost_p95_inr": 0.193,
+    "ops_monthly_cost_inr": 2594.06,
+    "ops_success_rate": 1.0,
+    "ops_timeout_rate": 0.0,
+    "ops_retry_rate": 0.0
+  }
+}
