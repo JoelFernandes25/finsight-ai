@@ -12,7 +12,7 @@ EMBED_MODEL = "BAAI/bge-base-en-v1.5"
 CHROMA_DIR = "chroma_db"
 emb = HuggingFaceEmbeddings(model_name=EMBED_MODEL)
 
-def retriever(query: str, user: dict, k: int = 3):
+def retriever(query: str, user: dict, k: int = 4):
     allowed = get_allowed_docs(user)
     if not allowed:
         return []
