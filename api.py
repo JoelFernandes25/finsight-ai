@@ -2,7 +2,7 @@ import json, os
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.security import OAuth2PasswordRequestForm
 from src.api.auth import create_token, get_current_user, verify_user
-from schemas import AskRequest, FeedbackRequest
+from src.api.schemas import AskRequest, FeedbackRequest
 from src.notebook.rag_pipeline import run_pipeline
 
 app = FastAPI(title="FinSight AI")
