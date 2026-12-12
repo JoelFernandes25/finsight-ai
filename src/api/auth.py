@@ -1,6 +1,7 @@
 import os, jwt
 from fastapi import Depends, HTTPException
 from fastapi.security import OAuth2PasswordBearer
+from datetime import datetime, timedelta, timezone
 
 SECRET_KEY = os.getenv("JWT_SECRET", "finsight-dev-secret")
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/login")
@@ -18,7 +19,8 @@ def verify_user(email: str, password: str):
     return dept if pw and pw == password else None
 
 def create_token(email: str, department: str):
-    return jwt.encode({"sub": email, "department": department}, SECRET_KEY, algorithm="HS256")
+    exp = datetime.now(timezone.utc) + timedelta(hours=24)
+    return jwt.encode({"sub": email, "department": department, "exp": exp}, SECRET_KEY, algorithm="HS256")
 
 def get_current_user(token: str = Depends(oauth2_scheme)):
     try:
