@@ -7,6 +7,14 @@ import streamlit as st
 
 API_URL = os.getenv("API_URL", "http://127.0.0.1:8000")
 
+SUGGESTIONS = {
+    "Finance": ["Compare Q1 FY26 and Q2 FY26 revenue, operating expenses, and PAT in a table", "What is in the Q3 FY26 confidential budget plan?","How do employees report ethical violations, and what is the conflict of interest rule?"],
+    "Engineering": ["What are the InfoSec document access control rules?", "What is in the Q3 FY26 confidential budget plan?",'Can employees carry forward unused annual leave, and which days are core in-office days?'],
+    "Sales": ["How many annual paid leave days do employees get?", "What does the Code of Business Conduct say about gifts?",'Can employees carry forward unused annual leave, and which days are core in-office days?'],
+    "HR": ["What is the current leave and remote work policy?", "What does the Code of Ethics say about conflicts of interest?"],
+    "Executive": ["Compare Q1 FY26 and Q2 FY26 financial performance in a table", "What are the InfoSec access control rules?"],
+}
+
 def render_chart(text: str):
     lines = [l.strip() for l in text.splitlines() if "|" in l]
     if len(lines) < 4:
@@ -42,24 +50,32 @@ def render_chart(text: str):
 st.set_page_config(page_title="FinSight AI", layout="wide")
 
 if "token" not in st.session_state:
-    st.title("FinSight AI Login")
-    email = st.text_input("Email", placeholder="alice@nexascale.in")
+    st.title("Login")
+    email = st.text_input("Email", placeholder="xyz@nexascale.in")
     pw = st.text_input("Password", type="password")
     if st.button("Login"):
         res = requests.post(f"{API_URL}/login", data={"username": email, "password": pw})
         if res.status_code == 200:
-            st.session_state.token = res.json()["access_token"]
+            data = res.json()
+            st.session_state.token = data["access_token"]
             st.session_state.user_email = email
+            st.session_state.dept = data["department"]
             st.rerun()
         else:
             st.error("Invalid email or password")
     st.stop()
 
+dept = st.session_state.get("dept", "")
+selected_q = None
 with st.sidebar:
-    st.write(f"Signed in: **{st.session_state.user_email}**")
+    st.write(f"Signed in: **{st.session_state.user_email}** ({dept})")
     if st.button("Logout"):
         st.session_state.clear()
         st.rerun()
+    st.caption("Try asking:")
+    for q in SUGGESTIONS.get(dept, []):
+        if st.button(q, use_container_width=True):
+            selected_q = q
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -87,7 +103,8 @@ for i, msg in enumerate(st.session_state.messages):
                 requests.post(f"{API_URL}/feedback", json={"question": q_text, "answer": msg["content"], "rating": "down"}, headers=headers)
                 st.toast("Saved 👎")
 
-if prompt := st.chat_input("Ask FinSight AI..."):
+prompt = st.chat_input("Ask FinSight AI...") or selected_q
+if prompt:
     st.session_state.messages.append({"role": "user", "content": prompt})
     headers = {"Authorization": f"Bearer {st.session_state.token}"}
     with st.spinner("Thinking..."):

@@ -17,7 +17,7 @@ def login(form: OAuth2PasswordRequestForm = Depends()):
     if not dept:
         raise HTTPException(status_code=401, detail="Invalid email or password")
     token = create_token(form.username, dept)
-    return {"access_token": token, "token_type": "bearer"}
+    return {"access_token": token, "token_type": "bearer", "department": dept}
 
 @app.post("/ask")
 def ask(body: AskRequest, user=Depends(get_current_user)):
