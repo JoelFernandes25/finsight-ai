@@ -21,11 +21,11 @@ PROJECT = os.getenv("LANGCHAIN_PROJECT", "finsight-ai")
 JUDGE_MODEL_NAME = os.getenv("DEEPEVAL_JUDGE_MODEL", "openai/gpt-oss-120b")
 QUALITY_THRESHOLD = 0.7
 SECURITY_THRESHOLD = 0.8
-SAMPLE_RATE = 1.0   
+SAMPLE_RATE = 1.0 
 POLL_SECONDS = 60
 
 
-class GroqJudge(DeepEvalBaseLLM):
+class GroqJudge(DeepEvalBaseLLM): 
     def __init__(self, model_name: str):
         self.model_name = model_name
         self.model = ChatGroq(model=model_name, temperature=0)
