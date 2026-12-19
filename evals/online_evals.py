@@ -141,7 +141,7 @@ def score_recent_traces(mode: str = "all", limit: int = 5):
                 print(f"[OK] {key}={metric.score:.2f} | run={run.id}")
             except Exception as e:
                 print(f"[FAIL] {key} | run={run.id} | {e}")
-            time.sleep(3)
+            time.sleep(15)
 
 
 if __name__ == "__main__":
