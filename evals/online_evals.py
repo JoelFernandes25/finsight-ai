@@ -17,6 +17,9 @@ from deepeval.metrics import (
 
 load_dotenv()
 
+os.environ["LANGCHAIN_TRACING_V2"] = "false"
+os.environ["LANGSMITH_TRACING"] = "false"
+
 PROJECT = os.getenv("LANGCHAIN_PROJECT", "finsight-ai")
 JUDGE_MODEL_NAME = os.getenv("DEEPEVAL_JUDGE_MODEL", "openai/gpt-oss-120b")
 QUALITY_THRESHOLD = 0.7
@@ -62,10 +65,13 @@ def _existing_keys(run) -> set[str]:
 
 def score_recent_traces(mode: str = "all", limit: int = 25):
     runs = client.list_runs(
+       runs = client.list_runs(
         project_name=PROJECT,
         is_root=True,
         run_type="chain",
-        limit=limit,
+        filter='eq(name, "finsight_pipeline")',
+        limit=5,
+)
     )
 
     for run in runs:
@@ -136,6 +142,7 @@ def score_recent_traces(mode: str = "all", limit: int = 25):
                 print(f"[OK] {key}={metric.score:.2f} | run={run.id}")
             except Exception as e:
                 print(f"[FAIL] {key} | run={run.id} | {e}")
+            time.sleep(3)
 
 
 if __name__ == "__main__":
