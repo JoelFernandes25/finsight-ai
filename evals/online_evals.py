@@ -20,8 +20,7 @@ load_dotenv()
 os.environ["LANGCHAIN_TRACING_V2"] = "false"
 os.environ["LANGSMITH_TRACING"] = "false"
 
-PROJECT = os.getenv("LANGCHAIN_PROJECT", "finsight-ai")
-JUDGE_MODEL_NAME = os.getenv("DEEPEVAL_JUDGE_MODEL", "openai/gpt-oss-120b")
+PROJECT = os.getenv("LANGCHAIN_PROJECT") or "finsight-ai"JUDGE_MODEL_NAME = os.getenv("DEEPEVAL_JUDGE_MODEL", "openai/gpt-oss-120b")
 QUALITY_THRESHOLD = 0.7
 SECURITY_THRESHOLD = 0.8
 SAMPLE_RATE = 1.0 
@@ -63,15 +62,14 @@ def _existing_keys(run) -> set[str]:
     return {f.key for f in client.list_feedback(run_ids=[run.id])}
 
 
-def score_recent_traces(mode: str = "all", limit: int = 25):
+def score_recent_traces(mode: str = "all", limit: int = 5):
+    project_id = client.read_project(project_name=PROJECT).id
     runs = client.list_runs(
-       runs = client.list_runs(
-        project_name=PROJECT,
+        project_id=project_id,
         is_root=True,
         run_type="chain",
         filter='eq(name, "finsight_pipeline")',
-        limit=5,
-)
+        limit=limit,
     )
 
     for run in runs:
