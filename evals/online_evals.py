@@ -21,14 +21,14 @@ os.environ["LANGCHAIN_TRACING_V2"] = "false"
 os.environ["LANGSMITH_TRACING"] = "false"
 
 PROJECT = os.getenv("LANGCHAIN_PROJECT") or "finsight-ai"
-JUDGE_MODEL_NAME = os.getenv("DEEPEVAL_JUDGE_MODEL", "openai/gpt-oss-120b")
+JUDGE_MODEL_NAME = os.getenv("DEEPEVAL_JUDGE_MODEL", "openai/gpt-oss-20b")
 QUALITY_THRESHOLD = 0.7
 SECURITY_THRESHOLD = 0.8
-SAMPLE_RATE = 0.2
+SAMPLE_RATE = 0.5
 POLL_SECONDS = 60
 
 
-class GroqJudge(DeepEvalBaseLLM): 
+class GroqJudge(DeepEvalBaseLLM):
     def __init__(self, model_name: str):
         self.model_name = model_name
         self.model = ChatGroq(model=model_name, temperature=0)
@@ -63,7 +63,7 @@ def _existing_keys(run) -> set[str]:
     return {f.key for f in client.list_feedback(run_ids=[run.id])}
 
 
-def score_recent_traces(mode: str = "all", limit: int = 5):
+def score_recent_traces(mode: str = "all", limit: int = 20):
     project_id = client.read_project(project_name=PROJECT).id
     runs = client.list_runs(
         project_id=project_id,
@@ -148,7 +148,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=["security", "quality", "all"], default="all")
     parser.add_argument("--once", action="store_true")
-    parser.add_argument("--limit", type=int, default=25)
+    parser.add_argument("--limit", type=int, default=20)
     args = parser.parse_args()
 
     if args.once:
