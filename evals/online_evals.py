@@ -24,7 +24,7 @@ PROJECT = os.getenv("LANGCHAIN_PROJECT") or "finsight-ai"
 JUDGE_MODEL_NAME = os.getenv("DEEPEVAL_JUDGE_MODEL", "openai/gpt-oss-20b")
 QUALITY_THRESHOLD = 0.7
 SECURITY_THRESHOLD = 0.8
-SAMPLE_RATE = 0.5
+SAMPLE_RATE = 0.3
 POLL_SECONDS = 60
 
 
@@ -63,7 +63,7 @@ def _existing_keys(run) -> set[str]:
     return {f.key for f in client.list_feedback(run_ids=[run.id])}
 
 
-def score_recent_traces(mode: str = "all", limit: int = 20):
+def score_recent_traces(mode: str = "all", limit: int = 15):
     project_id = client.read_project(project_name=PROJECT).id
     runs = client.list_runs(
         project_id=project_id,
